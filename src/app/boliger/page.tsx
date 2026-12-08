@@ -1,92 +1,116 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import PropertyCard from "../../components/PropertyCard";
-
-import {
-  getHomes,
-  getHomesCount,
-} from "../../lib/homes";
-
+import PropertyFilters from "../../components/PropertyFilters";
+import { getHomes } from "../../lib/homes";
 import type { Home } from "../../types/home";
 
-async function Properties() {
+export const metadata: Metadata = {
+  title: "Boliger til salg",
+  description:
+    "Find boliger til salg hos Din Mægler. Søg efter adresse, boligtype og pris.",
+};
+
+interface BoligerPageProps {
+  searchParams: Promise<{
+    q?: string | string[];
+  }>;
+}
+
+async function Properties({
+  searchParams,
+}: BoligerPageProps) {
+  const params = await searchParams;
+
+  const rawQuery = Array.isArray(params.q)
+    ? params.q[0]
+    : params.q;
+
+  const query = (rawQuery ?? "")
+    .trim()
+    .slice(0, 100);
+
   let homes: Home[] = [];
-  let count = 0;
-  let errorMessage: string | null = null;
+  let failed = false;
 
   try {
-    [homes, count] = await Promise.all([
-      getHomes(),
-      getHomesCount(),
-    ]);
+    homes = await getHomes();
   } catch (error) {
-    errorMessage =
-      error instanceof Error
-        ? error.message
-        : "Der opstod en ukendt fejl";
+    console.error("Could not fetch homes:", error);
+    failed = true;
   }
 
-  if (errorMessage) {
+  if (failed) {
     return (
       <div
         role="alert"
         className="rounded-lg bg-red-100 p-6 text-red-700"
       >
+
         <h2 className="text-xl font-bold">
           Kunne ikke hente boliger
         </h2>
 
-        <p>{errorMessage}</p>
+        <p>
+          Der opstod en fejl.
+          Prøv igen senere.
+        </p>
+
       </div>
     );
   }
 
   return (
-    <section>
-      <div className="mb-8">
-        <h2 className="text-2xl font-bold text-[#162a41]">
-          {count} boliger til salg
-        </h2>
-
-        <p className="mt-2 text-gray-600">
-          Find din næste bolig hos Din Mægler.
-        </p>
-      </div>
-
-      {homes.length === 0 ? (
-        <p>Ingen boliger fundet.</p>
-      ) : (
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {homes.map((home) => (
-            <PropertyCard
-              key={home.id}
-              home={home}
-            />
-          ))}
-        </div>
-      )}
-    </section>
+    <PropertyFilters
+      key={query}
+      homes={homes}
+      initialQuery={query}
+    />
   );
 }
 
-export default function BoligerPage() {
+export default function BoligerPage({
+  searchParams,
+}: BoligerPageProps) {
   return (
-    <main className="min-h-screen bg-slate-100">
-      <section className="bg-[#162a41] px-6 py-20 text-center text-white">
+    <main className="min-h-screen bg-white">
+
+      {/* Page banner */}
+
+      <section
+        className="bg-cover bg-center px-6 py-16 text-center text-white"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(22,42,65,0.85), rgba(22,42,65,0.85)), url('/images/banner-large.jpg')",
+        }}
+      >
+
         <h1 className="text-4xl font-bold">
           Boliger til salg
         </h1>
 
-        <p className="mt-4 text-slate-200">
-          Vi hjælper dig med at finde din drømmebolig.
-        </p>
       </section>
 
-      <div className="mx-auto max-w-7xl px-6 py-16">
-        <Suspense fallback={<p>Indlæser boliger...</p>}>
-          <Properties />
+      {/* Property results */}
+
+      <div className="mx-auto max-w-6xl px-5 py-14">
+
+        <Suspense
+          fallback={
+            <p className="py-10 text-center">
+              Indlæser boliger...
+            </p>
+          }
+        >
+
+          <Properties
+            searchParams={searchParams}
+          />
+
         </Suspense>
+
       </div>
+
     </main>
   );
 }
