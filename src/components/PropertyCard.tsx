@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, BedDouble } from "lucide-react";
+import { MapPin, BedDouble, ImageOff } from "lucide-react";
 
 import type { Home } from "../types/home";
 
@@ -17,27 +17,22 @@ export default function PropertyCard({
   return (
     <article className="overflow-hidden border border-gray-200 bg-white shadow-sm transition hover:shadow-lg">
 
-      {/* Property image */}
-      <Link href={`/boliger/${home.slug}`}>
-        <div className="relative h-64 overflow-hidden bg-slate-200">
+      {/* Property image placeholder */}
 
-{home.thumbnail?.id ? (
-  // eslint-disable-next-line @next/next/no-img-element
-  <img
-    src={`https://dinmaegler.up.railway.app/images/${home.thumbnail.id}`}
-    alt={home.address1}
-    className="h-full w-full object-cover transition duration-300 hover:scale-105"
-    loading="lazy"
-  />
-) : (
-  <div className="flex h-full items-center justify-center bg-slate-200 text-gray-500">
-    Intet billede
-  </div>
-)}
+      <Link href={`/boliger/${home.slug}`}>
+        <div className="flex h-64 flex-col items-center justify-center gap-3 bg-slate-200 text-slate-500">
+
+          <ImageOff size={40} />
+
+          <span className="text-sm">
+            Billede ikke tilgængeligt
+          </span>
+
         </div>
       </Link>
 
       {/* Property information */}
+
       <div className="p-6">
 
         <Link href={`/boliger/${home.slug}`}>
@@ -47,11 +42,13 @@ export default function PropertyCard({
         </Link>
 
         <div className="mb-4 flex items-center gap-2 text-sm text-gray-500">
+
           <MapPin size={16} />
 
           <span>
             {home.postalcode} {home.city}
           </span>
+
         </div>
 
         <p className="mb-5 text-sm text-gray-600">
@@ -70,8 +67,11 @@ export default function PropertyCard({
             </span>
 
             <div className="flex items-center gap-1 text-gray-600">
+
               <BedDouble size={18} />
+
               <span>{home.rooms}</span>
+
             </div>
 
           </div>

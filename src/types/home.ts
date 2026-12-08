@@ -3,6 +3,7 @@ export interface HomeThumbnail {
   width: number;
   height: number;
 }
+
 export interface Home {
   id: string;
   slug: string;
