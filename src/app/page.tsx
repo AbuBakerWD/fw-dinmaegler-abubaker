@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Hero from "../components/Hero";
 import AboutSection from "../components/AboutSection";
 import FeaturedProperties from "../components/FeaturedProperties";
+import FeaturedAgents from "../components/FeaturedAgents";
 
 export default function Home() {
   return (
@@ -20,6 +21,16 @@ export default function Home() {
         }
       >
         <FeaturedProperties />
+      </Suspense>
+
+      <Suspense
+        fallback={
+          <div className="py-20 text-center">
+            Indlæser medarbejdere...
+          </div>
+        }
+      >
+        <FeaturedAgents />
       </Suspense>
 
     </main>
