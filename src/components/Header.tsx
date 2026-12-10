@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+
 import {
   Mail,
   Phone,
@@ -7,6 +9,8 @@ import {
 } from "lucide-react";
 
 import Logo from "./Logo";
+import AuthNavigation from "./AuthNavigation";
+import FavoritesLink from "./FavoritesLink";
 
 const navigation = [
   {
@@ -30,6 +34,7 @@ export default function Header() {
       {/* Top contact bar */}
 
       <div className="bg-[#162a41] text-white">
+
         <div className="mx-auto flex min-h-12 max-w-6xl items-center justify-between gap-4 px-5">
 
           <div className="flex items-center gap-6 text-sm">
@@ -52,15 +57,19 @@ export default function Header() {
 
           </div>
 
-          <Link
-            href="/login"
-            className="flex items-center gap-2 text-sm hover:underline"
+          <Suspense
+            fallback={
+              <span className="flex items-center gap-2 text-sm">
+                <UserRound size={18} />
+                Indlæser...
+              </span>
+            }
           >
-            <UserRound size={18} />
-            Log ind
-          </Link>
+            <AuthNavigation />
+          </Suspense>
 
         </div>
+
       </div>
 
       {/* Main navigation */}
@@ -75,17 +84,23 @@ export default function Header() {
 
           <nav
             aria-label="Hovedmenu"
-            className="hidden items-center gap-10 md:flex"
+            className="hidden items-center gap-8 md:flex"
           >
+
             {navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-[16px] text-[#162a41] transition hover:underline"
+                className="text-[16px] text-[#162a41] hover:underline"
               >
                 {item.label}
               </Link>
             ))}
+
+            <Suspense fallback={null}>
+              <FavoritesLink />
+            </Suspense>
+
           </nav>
 
           {/* Mobile navigation */}
@@ -101,8 +116,9 @@ export default function Header() {
 
             <nav
               aria-label="Mobilmenu"
-              className="absolute right-0 z-50 mt-5 flex w-56 flex-col gap-5 border bg-white p-5 shadow-lg"
+              className="absolute right-0 z-50 mt-5 flex w-64 flex-col gap-5 border bg-white p-5 shadow-lg"
             >
+
               {navigation.map((item) => (
                 <Link
                   key={item.href}
@@ -112,15 +128,16 @@ export default function Header() {
                 </Link>
               ))}
 
-              <Link href="/login">
-                Log ind
-              </Link>
+              <Suspense fallback={null}>
+                <FavoritesLink />
+              </Suspense>
 
             </nav>
 
           </details>
 
         </div>
+
       </div>
 
     </header>
