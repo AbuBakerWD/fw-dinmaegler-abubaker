@@ -1,5 +1,6 @@
 import PropertyMedia from "./PropertyMedia";
 import PropertyImage from "./PropertyImage";
+import FavoriteButton from "./FavoriteButton";
 
 import Link from "next/link";
 
@@ -124,7 +125,13 @@ export default function PropertyDetails({
           </div>
 
         </div>
-        <PropertyMedia home={home} />
+      <div className="flex flex-wrap items-center justify-center gap-6">
+
+  <PropertyMedia home={home} />
+
+  <FavoriteButton homeId={home.id} />
+
+</div>
         {/* Property information */}
 
         <section className="border-b border-gray-200 py-10">

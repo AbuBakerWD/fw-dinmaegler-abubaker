@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { MapPin, BedDouble, ImageOff } from "lucide-react";
+import { MapPin, BedDouble } from "lucide-react";
+
+import PropertyImage from "./PropertyImage";
+import FavoriteButton from "./FavoriteButton";
 
 import type { Home } from "../types/home";
 
@@ -10,35 +13,47 @@ interface PropertyCardProps {
 export default function PropertyCard({
   home,
 }: PropertyCardProps) {
-  const formatPrice = (price: number) => {
+  function formatPrice(price: number) {
     return new Intl.NumberFormat("da-DK").format(price);
-  };
+  }
 
   return (
     <article className="overflow-hidden border border-gray-200 bg-white shadow-sm transition hover:shadow-lg">
 
-      {/* Property image placeholder */}
+      {/* Property image and favorite button */}
 
-      <Link href={`/boliger/${home.slug}`}>
-        <div className="flex h-64 flex-col items-center justify-center gap-3 bg-slate-200 text-slate-500">
+      <div className="relative h-64 bg-slate-200">
 
-          <ImageOff size={40} />
+        <Link
+          href={`/boliger/${home.slug}`}
+          className="block h-full"
+        >
 
-          <span className="text-sm">
-            Billede ikke tilgængeligt
-          </span>
+          <PropertyImage
+            path={home.thumbnail?.path}
+            alt={home.address1}
+          />
+
+        </Link>
+
+        <div className="absolute right-4 top-4 z-10">
+
+          <FavoriteButton homeId={home.id} />
 
         </div>
-      </Link>
+
+      </div>
 
       {/* Property information */}
 
       <div className="p-6">
 
         <Link href={`/boliger/${home.slug}`}>
+
           <h2 className="mb-2 text-xl font-bold text-[#162a41] hover:underline">
             {home.address1}
           </h2>
+
         </Link>
 
         <div className="mb-4 flex items-center gap-2 text-sm text-gray-500">
