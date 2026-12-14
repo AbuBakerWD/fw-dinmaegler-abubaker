@@ -140,13 +140,18 @@ export default function KontaktPage() {
 
         <div className="relative h-[350px] w-full overflow-hidden md:h-[450px]">
 
-          <Image
-            src="/images/map-large.png"
-            alt="Kort over Din Mæglers kontor i Roskilde"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
+        <section className="w-full">
+  <iframe
+    title="Din Mægler - Roskilde"
+    src="https://maps.google.com/maps?q=4000%20Roskilde%2C%20Denmark&t=&z=14&ie=UTF8&iwloc=&output=embed"
+    width="100%"
+    height="450"
+    style={{ border: 0 }}
+    allowFullScreen
+    loading="lazy"
+    referrerPolicy="no-referrer-when-downgrade"
+  />
+</section>
 
         </div>
 
