@@ -1,15 +1,15 @@
 import { Suspense } from "react";
-import Newsletter from "../components/Newsletter";
 
 import Hero from "../components/Hero";
 import AboutSection from "../components/AboutSection";
 import FeaturedProperties from "../components/FeaturedProperties";
 import FeaturedAgents from "../components/FeaturedAgents";
+import Newsletter from "../components/Newsletter";
+import AppPromotion from "../components/AppPromotion";
 
 export default function Home() {
   return (
     <main>
-
       <Hero />
 
       <AboutSection />
@@ -22,8 +22,9 @@ export default function Home() {
         }
       >
         <FeaturedProperties />
-        <Newsletter />
       </Suspense>
+
+      <Newsletter />
 
       <Suspense
         fallback={
@@ -35,6 +36,7 @@ export default function Home() {
         <FeaturedAgents />
       </Suspense>
 
+      <AppPromotion />
     </main>
   );
 }
