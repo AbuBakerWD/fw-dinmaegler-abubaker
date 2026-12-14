@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Newsletter from "../components/Newsletter";
 
 import Hero from "../components/Hero";
 import AboutSection from "../components/AboutSection";
@@ -21,6 +22,7 @@ export default function Home() {
         }
       >
         <FeaturedProperties />
+        <Newsletter />
       </Suspense>
 
       <Suspense
